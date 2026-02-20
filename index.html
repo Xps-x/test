@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Для Вани ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    background: linear-gradient(135deg, #ff7a9e, #ffb3c6);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+}
+
+.container {
+    width: 90%;
+    max-width: 360px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 25px;
+    padding: 26px 20px 30px;
+    text-align: center;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+    position: relative;
+    z-index: 2;
+}
+
+h1 {
+    font-size: 1.7em;
+    margin-bottom: 18px;
+}
+
+button {
+    width: 80%;
+    padding: 12px;
+    font-size: 1.05em;
+    border: none;
+    border-radius: 30px;
+    margin: 8px auto;
+    display: block;
+    cursor: pointer;
+}
+
+#yes {
+    background: #ff2f6d;
+    color: white;
+}
+
+#no {
+    background: white;
+    color: #ff2f6d;
+    position: fixed;
+    width: 60%;
+    max-width: 220px;
+    left: 50%;
+    top: 65%;
+    transform: translateX(-50%);
+    z-index: 1;
+}
+
+#tease {
+    margin-top: 10px;
+    font-size: 0.95em;
+    min-height: 1.2em;
+}
+
+.final {
+    display: none;
+    margin-top: 10px;
+}
+
+.hugBtn {
+    background: white;
+    color: #ff2f6d;
+    font-weight: bold;
+}
+
+.text {
+    margin-top: 12px;
+    font-size: 1.05em;
+    display: none;
+}
+
+.heart {
+    position: absolute;
+    font-size: 18px;
+    pointer-events: none;
+    animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+    from { transform: translateY(100vh); opacity: 1; }
+    to { transform: translateY(-10vh); opacity: 0; }
+}
+
+.shake {
+    animation: shake 0.4s;
+}
+
+@keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-4px); }
+    50% { transform: translateX(4px); }
+    75% { transform: translateX(-4px); }
+    100% { transform: translateX(0); }
+}
+
+.hug {
+    animation: hug 0.5s ease-in-out 2;
+}
+
+@keyframes hug {
+    50% { transform: scale(1.04); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="box">
+    <h1>Ваня, а ты меня любишь? 😌</h1>
+
+    <button id="yes">Да ❤️</button>
+    <button id="no">Нет 🙃</button>
+
+    <div id="tease"></div>
+
+    <div class="final" id="final">
+        <p>
+            Я знала 🥰
+
+            Мне с тобой спокойно.
+
+            Тепло.
+
+            И очень хорошо ❤️
+        </p>
+
+        <button class="hugBtn" id="hug">Обнять!!! 🤗</button>
+
+        <div class="text" id="hugText"></div>
+        <div class="text" id="easter">
+            Маленький секрет 🫣💕
+
+            Я люблю тебя сильнее,
+
+            чем могу объяснить словами.
+
+            Спасибо, что ты есть ❤️
+        </div>
+    </div>
+</div>
+
+<script>
+const noBtn = document.getElementById('no');
+const yesBtn = document.getElementById('yes');
+const final = document.getElementById('final');
+const hugBtn = document.getElementById('hug');
+const hugText = document.getElementById('hugText');
+const easter = document.getElementById('easter');
+const box = document.getElementById('box');
+const tease = document.getElementById('tease');
+
+let hugCount = 0;
+let noCount = 0;
+
+// Аккуратное убегание "нет"
+function moveNo() {
+    const padding = 20;
+    const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+    const minY = window.innerHeight * 0.45;
+    const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+
+    const x = Math.random() * maxX;
+    const y = Math.random() * (maxY - minY) + minY;
+
+    noBtn.style.left = x + 'px';
+    noBtn.style.top = y + 'px';
+    noBtn.style.transform = 'none';
+}
+
+// Teasing
+function teaseReaction() {
+    noCount++;
+    noBtn.classList.add('shake');
+    setTimeout(() => noBtn.classList.remove('shake'), 400);
+
+    const messages = [
+        "Ой… почти 😅",
+        "Хитренький 🙃",
+        "Не-а 😌",
+        "Кажется, кнопка знает правду 😏",
+        "Ты настойчивый…"
+    ];
+
+    if (noCount <= messages.length) {
+        tease.innerText = messages[noCount - 1];
+    }
+
+
+if (noCount === 6) {
+        tease.innerText = "Спойлер: ты всё равно меня любишь ❤️";
+    }
+}
+
+noBtn.addEventListener('touchstart', () => {
+    moveNo();
+    teaseReaction();
+});
+
+noBtn.addEventListener('mouseover', () => {
+    moveNo();
+    teaseReaction();
+});
+
+// Да
+yesBtn.addEventListener('click', () => {
+    yesBtn.style.display = 'none';
+    noBtn.style.display = 'none';
+    tease.style.display = 'none';
+    final.style.display = 'block';
+});
+
+// Объятия + пасхалка
+hugBtn.addEventListener('click', () => {
+    hugCount++;
+    box.classList.add('hug');
+    if (navigator.vibrate) navigator.vibrate(150);
+    setTimeout(() => box.classList.remove('hug'), 700);
+
+    const phrases = [
+        "Иди сюда… 🤍",
+        "Вот так. Мне хорошо.",
+        "Можно подольше? 😌",
+        "Я не хочу отпускать…"
+    ];
+
+    if (hugCount <= phrases.length) {
+        hugText.innerText = phrases[hugCount - 1];
+        hugText.style.display = 'block';
+    }
+
+    if (hugCount === 4) {
+        easter.style.display = 'block';
+    }
+});
+
+// Сердечки
+setInterval(() => {
+    const h = document.createElement('div');
+    h.className = 'heart';
+    h.innerText = '❤️';
+    h.style.left = Math.random() * 100 + 'vw';
+    h.style.animationDuration = (3 + Math.random() * 3) + 's';
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 6000);
+}, 400);
+</script>
+
+</body>
+</html>
+
+
+
+
